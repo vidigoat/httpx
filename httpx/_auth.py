@@ -243,6 +243,9 @@ class DigestAuth(Auth):
             realm = header_dict["realm"].encode()
             nonce = header_dict["nonce"].encode()
             algorithm = header_dict.get("algorithm", "MD5")
+            if algorithm.upper() not in self._ALGORITHM_TO_HASH_FUNCTION:
+                message = f"Unsupported hash algorithm {algorithm!r} in Digest auth"
+                raise ProtocolError(message, request=request)
             opaque = header_dict["opaque"].encode() if "opaque" in header_dict else None
             qop = header_dict["qop"].encode() if "qop" in header_dict else None
             return _DigestAuthChallenge(

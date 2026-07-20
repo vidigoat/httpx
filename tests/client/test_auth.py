@@ -524,6 +524,17 @@ async def test_digest_auth_qop_must_be_auth_or_auth_int() -> None:
 
 
 @pytest.mark.anyio
+async def test_digest_auth_unsupported_algorithm_raises_protocol_error() -> None:
+    url = "https://example.org/"
+    auth = httpx.DigestAuth(username="user", password="password123")
+    app = DigestApp(algorithm="SHA3-256")
+
+    async with httpx.AsyncClient(transport=httpx.MockTransport(app)) as client:
+        with pytest.raises(httpx.ProtocolError):
+            await client.get(url, auth=auth)
+
+
+@pytest.mark.anyio
 async def test_digest_auth_incorrect_credentials() -> None:
     url = "https://example.org/"
     auth = httpx.DigestAuth(username="user", password="password123")
