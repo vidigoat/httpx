@@ -206,6 +206,17 @@ def test_obfuscate_sensitive_headers(headers, output):
                 {"url": "http://.../back.jpeg"},
             ],
         ),
+        (
+            '<http:/.../front.jpeg>; rel=front; title="a=b"; type="image/jpeg"',
+            [
+                {
+                    "url": "http:/.../front.jpeg",
+                    "rel": "front",
+                    "title": "a=b",
+                    "type": "image/jpeg",
+                }
+            ],
+        ),
         ("", []),
     ),
 )
